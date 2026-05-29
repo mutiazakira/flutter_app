@@ -83,7 +83,7 @@ class _ProfilePageState extends State<ProfilePage> {
             opacity: 0.9,
 
             child: Image.asset(
-              'assets/images/wowo.jpeg',
+              'assets/images/frieren1.jpeg',
               fit: BoxFit.cover,
             ),
           ),
@@ -378,7 +378,7 @@ class _ProfilePageState extends State<ProfilePage> {
     } else if (avatarUrl != null && avatarUrl!.isNotEmpty) {
       return NetworkImage(avatarUrl!);
     } else {
-      return const AssetImage('assets/images/aku2.jpg');
+      return const AssetImage('assets/images/aku2.jpeg');
     }
   }
 

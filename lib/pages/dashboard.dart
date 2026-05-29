@@ -8,6 +8,7 @@ import 'package:flutter_app/pertemuan/pertemuan6.dart';
 import 'package:flutter_app/pertemuan/pertemuan7.dart';
 import 'package:flutter_app/pertemuan/pertemuan8.dart';
 import 'package:flutter_app/pertemuan/pertemuan9.dart';
+import 'package:flutter_app/auth/auth_page.dart';
 
 class DashboardPage extends StatelessWidget {
   DashboardPage({super.key});
@@ -67,6 +68,12 @@ class DashboardPage extends StatelessWidget {
       "color": const Color.fromARGB(255, 230, 238, 164),
       "page": Pertemuan9Page(),
     },
+    {
+  "title": "Pertemuan 10",
+  "icon": Icons.login_rounded,
+  "color": Colors.blue,
+  "page": const AuthPage(),
+},
   ];
 
   @override

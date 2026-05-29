@@ -2,25 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app/pages/dashboard.dart';
 import 'package:flutter_app/pages/profile.dart';
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
-  runApp(MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
   @override
-  _MyAppState createState() => _MyAppState();
+  State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
-  final List<Widget> _pages = [DashboardPage(), ProfilePage()];
-  
-  var currentPage = 0;
+  final List<Widget> _pages = [
+    DashboardPage(),
+    ProfilePage(),
+  ];
+
+  int currentPage = 0;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      title: 'Flutter App',
       theme: ThemeData(
         primarySwatch: Colors.blue,
         visualDensity: VisualDensity.adaptivePlatformDensity,
@@ -31,17 +45,14 @@ class _MyAppState extends State<MyApp> {
           currentIndex: currentPage,
           onTap: (i) => setState(() => currentPage = i),
           items: [
-            /// Beranda
             SalomonBottomBarItem(
-              icon: Icon(Icons.home),
-              title: Text('Beranda'),
+              icon: const Icon(Icons.home),
+              title: const Text('Beranda'),
               selectedColor: Colors.blue,
             ),
-            
-            /// Profile
             SalomonBottomBarItem(
-              icon: Icon(Icons.person),
-              title: Text('Profile'),
+              icon: const Icon(Icons.person),
+              title: const Text('Profile'),
               selectedColor: Colors.blue,
             ),
           ],
